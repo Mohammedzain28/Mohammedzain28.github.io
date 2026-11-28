@@ -1,0 +1,158 @@
+<!DOCTYPE HTML>
+<!--
+	Cannon Shooter — built on Solid State by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="en">
+	<head>
+		<title>Play - Cannon Shooter</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Play Cannon Shooter in your browser and save your best time to the leaderboard." />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/game.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+
+		<!-- Page Wrapper -->
+			<div id="page-wrapper">
+
+				<!-- Header -->
+					<header id="header">
+						<h1><a href="index.html">Cannon Shooter</a></h1>
+						<nav>
+							<a href="#menu">Menu</a>
+						</nav>
+					</header>
+
+				<!-- Menu -->
+					<nav id="menu">
+						<div class="inner">
+							<h2>Menu</h2>
+							<ul class="links">
+								<li><a href="index.html">Home</a></li>
+								<li><a href="play.html">Play</a></li>
+								<li><a href="play.html#leaderboard">Leaderboard</a></li>
+								<li><a href="about.html">How It Works</a></li>
+								<li><a href="version-1.html">Version 1</a></li>
+								<li><a href="version-2.html">Version 2</a></li>
+								<li><a href="version-3.html">Version 3</a></li>
+								<li><a href="downloads/cannon_shooter.py" download>Download (.py)</a></li>
+							</ul>
+							<a href="#" class="close">Close</a>
+						</div>
+					</nav>
+
+				<!-- Wrapper -->
+					<section id="wrapper">
+						<header>
+							<div class="inner">
+								<h2>Take aim</h2>
+								<p>Hit the three bouncing targets to score 100 points. Move with <kbd>&larr;</kbd> <kbd>&rarr;</kbd>, fire with <kbd>Space</kbd>, and pause with <kbd>P</kbd> or <kbd>Esc</kbd>.</p>
+							</div>
+						</header>
+
+						<!-- Game -->
+							<div class="wrapper">
+								<div class="inner">
+
+									<div class="game-stats">
+										<div class="stat"><span class="label">Score</span><span class="value" id="stat-score">0 / 100</span></div>
+										<div class="stat"><span class="label">Time</span><span class="value" id="stat-time">0.0s</span></div>
+										<div class="stat"><span class="label">Accuracy</span><span class="value" id="stat-accuracy">&mdash;</span></div>
+										<div class="stat"><span class="label">Your best</span><span class="value" id="best-time">&mdash;</span></div>
+									</div>
+									<div class="score-track"><div id="score-bar"></div></div>
+
+									<div class="game-stage">
+										<canvas id="game-canvas" tabindex="0" aria-label="Cannon Shooter game. Press Space to start."></canvas>
+
+										<div class="win-form" id="win-form" role="dialog" aria-labelledby="win-title">
+											<h3 id="win-title">Bullseye!</h3>
+											<div class="results">
+												<div><strong id="win-time">0s</strong><span>Time</span></div>
+												<div><strong id="win-accuracy">0%</strong><span>Accuracy</span></div>
+												<div><strong id="win-shots">0</strong><span>Shots</span></div>
+											</div>
+											<form id="save-score" autocomplete="off">
+												<label for="player-name">Your name for the leaderboard</label>
+												<input type="text" id="player-name" maxlength="16" placeholder="Anonymous" />
+												<ul class="actions">
+													<li><input type="submit" class="primary" value="Save Score" /></li>
+													<li><button type="button" class="button" id="skip-score">Skip</button></li>
+												</ul>
+											</form>
+											<p style="margin: 1em 0 0 0;"><a href="#" id="play-again" onclick="return false;">Play again without saving</a></p>
+										</div>
+									</div>
+
+									<div class="touch-controls" aria-hidden="true">
+										<button type="button" class="button" id="touch-left">&larr;</button>
+										<button type="button" class="button primary" id="touch-fire">FIRE</button>
+										<button type="button" class="button" id="touch-right">&rarr;</button>
+									</div>
+
+									<ul class="actions special">
+										<li><a href="#" class="button icon solid fa-redo" id="restart-btn">Restart</a></li>
+										<li><a href="downloads/cannon_shooter.py" class="button icon solid fa-download" download>Download Python Version</a></li>
+									</ul>
+
+								</div>
+							</div>
+
+						<!-- Leaderboard -->
+							<div class="wrapper alt" id="leaderboard">
+								<div class="inner">
+									<h3 class="major"><span class="icon solid fa-trophy"></span>&nbsp; Hall of Fame</h3>
+									<p>Fastest runs to 100 points. Results are saved in this browser on this device.</p>
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>#</th>
+													<th>Name</th>
+													<th>Time</th>
+													<th>Accuracy</th>
+													<th>Date</th>
+												</tr>
+											</thead>
+											<tbody id="leaderboard-body"></tbody>
+										</table>
+									</div>
+									<ul class="actions">
+										<li><a href="#" class="button small" id="clear-board">Clear Scores</a></li>
+									</ul>
+								</div>
+							</div>
+
+					</section>
+
+				<!-- Footer -->
+					<section id="footer">
+						<div class="inner">
+							<ul class="contact">
+								<li class="icon brands fa-github"><a href="https://github.com/Mohammedzain28">github.com/Mohammedzain28</a></li>
+								<li class="icon brands fa-python"><a href="downloads/cannon_shooter.py" download>Download the Python source</a></li>
+							</ul>
+							<ul class="copyright">
+								<li>&copy; Mohammedzain28. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+							</ul>
+						</div>
+					</section>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrollex.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+			<script src="assets/js/game/cannon-shooter.js"></script>
+			<script src="assets/js/game/play.js"></script>
+
+	</body>
+</html>

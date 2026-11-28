@@ -1,0 +1,188 @@
+<!DOCTYPE HTML>
+<!--
+	Cannon Shooter — built on Solid State by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="en">
+	<head>
+		<title>Cannon Shooter</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Cannon Shooter: a fast arcade game written in Python with Pygame, now playable in your browser." />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/game.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+
+		<!-- Page Wrapper -->
+			<div id="page-wrapper">
+
+				<!-- Header -->
+					<header id="header" class="alt">
+						<h1><a href="index.html">Cannon Shooter</a></h1>
+						<nav>
+							<a href="#menu">Menu</a>
+						</nav>
+					</header>
+
+				<!-- Menu -->
+					<nav id="menu">
+						<div class="inner">
+							<h2>Menu</h2>
+							<ul class="links">
+								<li><a href="index.html">Home</a></li>
+								<li><a href="play.html">Play</a></li>
+								<li><a href="play.html#leaderboard">Leaderboard</a></li>
+								<li><a href="about.html">How It Works</a></li>
+								<li><a href="version-1.html">Version 1</a></li>
+								<li><a href="version-2.html">Version 2</a></li>
+								<li><a href="version-3.html">Version 3</a></li>
+								<li><a href="downloads/cannon_shooter.py" download>Download (.py)</a></li>
+							</ul>
+							<a href="#" class="close">Close</a>
+						</div>
+					</nav>
+
+				<!-- Banner -->
+					<section id="banner">
+						<div class="inner">
+							<div class="logo"><span class="icon solid fa-bullseye"></span></div>
+							<h2>Cannon Shooter</h2>
+							<p>Track three bouncing targets, line up your cannon and score 100 points.<br />
+							Each hit earns 10 points. Play the original idea right here in your browser.</p>
+							<ul class="actions special">
+								<li><a href="play.html" class="button primary icon solid fa-play">Play Now</a></li>
+								<li><a href="downloads/cannon_shooter.py" class="button icon solid fa-download" download>Download Source</a></li>
+							</ul>
+						</div>
+					</section>
+
+				<!-- Wrapper -->
+					<section id="wrapper">
+
+						<!-- One -->
+							<section id="one" class="wrapper spotlight style1">
+								<div class="inner">
+									<a href="play.html" class="image demo-image" aria-label="Play the game"><canvas id="demo-canvas" class="preview-canvas"></canvas></a>
+									<div class="content">
+										<h2 class="major">Hit the targets. Reach 100.</h2>
+										<p>Move the cannon along the grass and fire straight up at three targets bouncing across the sky. Every hit adds <strong>10 points</strong>, and the target reappears somewhere new. Land ten hits to win.</p>
+										<p>Watch the live preview, then take your shot.</p>
+										<a href="play.html" class="special">Play the game</a>
+									</div>
+								</div>
+							</section>
+
+						<!-- Two -->
+							<section id="two" class="wrapper alt spotlight style2">
+								<div class="inner">
+									<a href="play.html#leaderboard" class="image"><img src="images/pic02.jpg" alt="" /></a>
+									<div class="content">
+										<h2 class="major">Beat your best run</h2>
+										<p>The browser game times each run and tracks your accuracy. Reach 100 points, then save your result to this device’s leaderboard. Fastest times lead, with accuracy breaking ties.</p>
+										<a href="play.html#leaderboard" class="special">See the leaderboard</a>
+									</div>
+								</div>
+							</section>
+
+						<!-- Three -->
+							<section id="three" class="wrapper spotlight style3">
+								<div class="inner">
+									<a href="about.html" class="image"><img src="images/pic03.jpg" alt="" /></a>
+									<div class="content">
+										<h2 class="major">Built with classes</h2>
+										<p>The game is split into five classes: <code>Cannon</code>, <code>Ball</code>, <code>Target</code>, <code>FloatingText</code> and <code>Game</code>. Each one handles its own movement and drawing. The web version uses the same structure, rewritten in JavaScript.</p>
+										<a href="about.html" class="special">See how it works</a>
+									</div>
+								</div>
+							</section>
+
+						<!-- Versions -->
+							<section id="versions" class="wrapper alt style1">
+								<div class="inner">
+									<h2 class="major">Explore the versions</h2>
+									<p>Follow the game as it evolves: from the fast first build, through a darker visual experiment, to the restored sky-blue final version.</p>
+									<div class="class-grid version-grid">
+										<article>
+											<span class="icon solid fa-crosshairs"></span>
+											<h3>Version 1</h3>
+											<p>Faster cannon movement and smaller targets set the pace in the original build.</p>
+											<a href="version-1.html" class="button">Explore Version 1</a>
+										</article>
+										<article>
+											<span class="icon solid fa-bullseye"></span>
+											<h3>Version 2</h3>
+											<p>The cannon slows down, targets grow, and the range takes on a dark look.</p>
+											<a href="version-2.html" class="button">Explore Version 2</a>
+										</article>
+										<article>
+											<span class="icon solid fa-trophy"></span>
+											<h3>Version 3</h3>
+											<p>The bright sky and slate cannon return, with a new title above the score.</p>
+											<a href="version-3.html" class="button">Explore Version 3</a>
+										</article>
+									</div>
+								</div>
+							</section>
+
+						<!-- Four -->
+							<section id="four" class="wrapper alt style1">
+								<div class="inner">
+									<h2 class="major">How to play</h2>
+									<div class="row">
+										<div class="col-6 col-12-medium">
+											<h3>Keyboard</h3>
+											<ul class="controls-list">
+												<li><kbd>&larr;</kbd><kbd>&rarr;</kbd> Move the cannon</li>
+												<li><kbd>Space</kbd> Fire a cannonball</li>
+												<li><kbd>P</kbd> Pause / resume</li>
+												<li><kbd>R</kbd> Play again after winning</li>
+											</ul>
+										</div>
+										<div class="col-6 col-12-medium">
+											<h3>Phone &amp; tablet</h3>
+											<p>On touch screens, use the <strong>&larr; &rarr;</strong> and <strong>FIRE</strong> buttons below the game. Tap the game to start or resume; use <kbd>P</kbd> or <kbd>Esc</kbd> to pause.</p>
+											<h3>Run it locally</h3>
+											<pre><code>pip install pygame
+python cannon_shooter.py</code></pre>
+										</div>
+									</div>
+									<ul class="actions">
+										<li><a href="play.html" class="button primary">Start Playing</a></li>
+									</ul>
+								</div>
+							</section>
+
+					</section>
+
+				<!-- Footer -->
+					<section id="footer">
+						<div class="inner">
+							<h2 class="major">About this project</h2>
+							<p>Cannon Shooter was made for an Advanced Programming course. The original is written in Python with Pygame, and this site has a JavaScript version you can play in the browser.</p>
+							<ul class="contact">
+								<li class="icon brands fa-github"><a href="https://github.com/Mohammedzain28">github.com/Mohammedzain28</a></li>
+								<li class="icon brands fa-python"><a href="downloads/cannon_shooter.py" download>Download the Python source</a></li>
+							</ul>
+							<ul class="copyright">
+								<li>&copy; Mohammedzain28. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+							</ul>
+						</div>
+					</section>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrollex.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+			<script src="assets/js/game/cannon-shooter.js"></script>
+			<script src="assets/js/game/demo.js"></script>
+
+	</body>
+</html>

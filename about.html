@@ -1,0 +1,171 @@
+<!DOCTYPE HTML>
+<!--
+	Cannon Shooter — built on Solid State by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="en">
+	<head>
+		<title>How It Works - Cannon Shooter</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="How Cannon Shooter is built: the five classes, the game loop and collision detection." />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/game.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+
+		<!-- Page Wrapper -->
+			<div id="page-wrapper">
+
+				<!-- Header -->
+					<header id="header">
+						<h1><a href="index.html">Cannon Shooter</a></h1>
+						<nav>
+							<a href="#menu">Menu</a>
+						</nav>
+					</header>
+
+				<!-- Menu -->
+					<nav id="menu">
+						<div class="inner">
+							<h2>Menu</h2>
+							<ul class="links">
+								<li><a href="index.html">Home</a></li>
+								<li><a href="play.html">Play</a></li>
+								<li><a href="play.html#leaderboard">Leaderboard</a></li>
+								<li><a href="about.html">How It Works</a></li>
+								<li><a href="version-1.html">Version 1</a></li>
+								<li><a href="version-2.html">Version 2</a></li>
+								<li><a href="version-3.html">Version 3</a></li>
+								<li><a href="downloads/cannon_shooter.py" download>Download (.py)</a></li>
+							</ul>
+							<a href="#" class="close">Close</a>
+						</div>
+					</nav>
+
+				<!-- Wrapper -->
+					<section id="wrapper">
+						<header>
+							<div class="inner">
+								<h2>How It Works</h2>
+								<p>See how the cannon, flying shots and bouncing targets come together.</p>
+							</div>
+						</header>
+
+						<!-- Content -->
+							<div class="wrapper">
+								<div class="inner">
+
+									<h3 class="major">Overview</h3>
+									<p>Cannon Shooter is written in <strong>Python</strong> with the <strong>Pygame</strong> library. All the settings (screen size, speeds, colours, points per hit and the winning score) are constants at the top of the file, so the game is easy to tweak. The rest of the code is split into five classes. Each class handles one part of the game.</p>
+
+									<div class="class-grid">
+										<article>
+											<span class="icon solid fa-crosshairs"></span>
+											<h3>Cannon</h3>
+											<p>The player's cannon. <code>move()</code> slides it left or right and keeps it on screen. <code>fire()</code> returns a new <code>Ball</code> at the tip of the barrel.</p>
+										</article>
+										<article>
+											<span class="icon solid fa-circle"></span>
+											<h3>Ball</h3>
+											<p>A cannonball that flies upward every frame. <code>hits()</code> checks if it touches a target, and <code>is_off_screen()</code> tells the game when to remove it.</p>
+										</article>
+										<article>
+											<span class="icon solid fa-bullseye"></span>
+											<h3>Target</h3>
+											<p>Moves sideways and bounces off the edges of the screen. When it's hit, <code>respawn()</code> moves it to a random new position.</p>
+										</article>
+										<article>
+											<span class="icon solid fa-font"></span>
+											<h3>FloatingText</h3>
+											<p>The "+10" that appears after a hit. It drifts up one pixel per frame and is removed after 30 frames (half a second).</p>
+										</article>
+										<article>
+											<span class="icon solid fa-gamepad"></span>
+											<h3>Game</h3>
+											<p>Connects everything. It handles input, updates every object, checks for collisions, tracks the score and draws each frame.</p>
+										</article>
+									</div>
+
+									<h3 class="major">The game loop</h3>
+									<p>Every game runs the same cycle many times a second: <strong>handle input &rarr; update &rarr; draw</strong>. <code>clock.tick(60)</code> limits it to 60 frames per second, so the game runs at the same speed on every computer.</p>
+<pre><code>def run(self):
+    running = True
+    while running:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
+            self.handle_event(event)
+
+        self.update()
+        self.draw()
+        self.clock.tick(FPS)</code></pre>
+
+									<h3 class="major">Collision detection</h3>
+									<p>The balls and targets are circles, so a hit is easy to check. Measure the distance between their centres with <code>math.hypot</code>. If it's smaller than the two radii added together, the circles overlap.</p>
+<pre><code>def hits(self, target):
+    distance = math.hypot(self.x - target.x, self.y - target.y)
+    return distance &lt; self.RADIUS + target.radius</code></pre>
+
+									<h3 class="major">Bouncing targets</h3>
+									<p>Each target stores a <code>direction</code> of <code>1</code> (right) or <code>-1</code> (left). Every frame it moves by <code>TARGET_SPEED * direction</code>. When it reaches an edge, the direction flips.</p>
+<pre><code>def update(self):
+    self.x += TARGET_SPEED * self.direction
+    if self.x &lt;= self.radius or self.x &gt;= SCREEN_W - self.radius:
+        self.direction *= -1</code></pre>
+
+									<h3 class="major">From Python to the browser</h3>
+									<p>Browsers can't run Pygame, so the <a href="play.html">web version</a> rewrites the game in JavaScript and draws it on an HTML <code>&lt;canvas&gt;</code>. It keeps the same five classes, settings and rules. A few things are different:</p>
+									<div class="table-wrapper">
+										<table>
+											<thead>
+												<tr><th>Python / Pygame</th><th>JavaScript / Browser</th></tr>
+											</thead>
+											<tbody>
+												<tr><td><code>pygame.draw.circle()</code></td><td><code>ctx.arc()</code> + <code>ctx.fill()</code></td></tr>
+												<tr><td><code>pygame.key.get_pressed()</code></td><td><code>keydown</code> / <code>keyup</code> event listeners</td></tr>
+												<tr><td><code>clock.tick(60)</code></td><td><code>requestAnimationFrame</code> with a fixed 60-step timer</td></tr>
+												<tr><td><code>while running:</code> loop</td><td>Callback called once per screen refresh</td></tr>
+												<tr><td>Score shown on screen only</td><td>Timer, accuracy and a saved leaderboard</td></tr>
+											</tbody>
+										</table>
+									</div>
+									<p>The web version also fixes two small edge cases. A single ball can only score once, even if it overlaps two targets at the same moment. And a target that respawns right on the edge of the screen no longer gets stuck.</p>
+
+									<ul class="actions">
+										<li><a href="play.html" class="button primary icon solid fa-play">Play the web version</a></li>
+										<li><a href="downloads/cannon_shooter.py" class="button icon solid fa-download" download>Download the Python source</a></li>
+									</ul>
+
+								</div>
+							</div>
+
+					</section>
+
+				<!-- Footer -->
+					<section id="footer">
+						<div class="inner">
+							<ul class="contact">
+								<li class="icon brands fa-github"><a href="https://github.com/Mohammedzain28">github.com/Mohammedzain28</a></li>
+								<li class="icon brands fa-python"><a href="downloads/cannon_shooter.py" download>Download the Python source</a></li>
+							</ul>
+							<ul class="copyright">
+								<li>&copy; Mohammedzain28. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+							</ul>
+						</div>
+					</section>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrollex.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+	</body>
+</html>
