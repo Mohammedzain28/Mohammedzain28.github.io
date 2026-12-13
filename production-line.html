@@ -1,0 +1,136 @@
+<!DOCTYPE HTML>
+<html lang="en">
+	<head>
+		<title>Chair Production Line</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="A Python simulation of a wooden chair production line, with quality checks, an operator HMI and optional production monitoring." />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/game.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+		<div id="page-wrapper">
+			<header id="header">
+				<h1><a href="index.html">Cannon Shooter</a></h1>
+				<nav><a href="#menu">Menu</a></nav>
+			</header>
+
+			<nav id="menu">
+				<div class="inner">
+					<h2>Menu</h2>
+					<ul class="links">
+						<li><a href="index.html">Home</a></li>
+						<li><a href="play.html">Play</a></li>
+						<li><a href="play.html#leaderboard">Leaderboard</a></li>
+						<li><a href="about.html">How It Works</a></li>
+						<li><a href="production-line.html">Chair Production Line</a></li>
+						<li><a href="version-1.html">Version 1</a></li>
+						<li><a href="version-2.html">Version 2</a></li>
+						<li><a href="version-3.html">Version 3</a></li>
+					</ul>
+					<a href="#" class="close">Close</a>
+				</div>
+			</nav>
+
+			<section id="wrapper">
+				<header>
+					<div class="inner">
+						<p class="version-kicker">My final project</p>
+						<h2>A production line for a wooden chair</h2>
+						<p>A small factory simulation that follows each chair from its individual parts to final inspection and packaging.</p>
+					</div>
+				</header>
+
+				<div class="wrapper">
+					<div class="inner">
+						<h3 class="major">From separate parts to one finished chair</h3>
+						<p>I built this project to explore how a production line works behind the scenes. The simulation makes and checks four chair components - the seat, backrest, legs and fasteners - before bringing them together. Accepted chairs move through a final quality check and on to packaging; if something fails an inspection, the simulation records where it happened and why.</p>
+						<p>The animated view gives a quick picture of the process, while the operator interface shows production counts, rejects, yield, throughput, the current step and a running defect log.</p>
+
+						<p><span class="image fit"><img src="images/chair_production_line.gif" alt="Animated overview of the simulated wooden chair production line" /></span></p>
+
+						<h3 class="major">How the line works</h3>
+						<div class="class-grid">
+							<article>
+								<span class="icon solid fa-cubes"></span>
+								<h3>Make the components</h3>
+								<p>The seat, backrest, legs and fasteners are prepared as separate parts, each with its own inspection.</p>
+							</article>
+							<article>
+								<span class="icon solid fa-tools"></span>
+								<h3>Assemble the chair</h3>
+								<p>Parts that pass inspection move on to assembly, where they become a complete chair.</p>
+							</article>
+							<article>
+								<span class="icon solid fa-clipboard-check"></span>
+								<h3>Check quality</h3>
+								<p>Defects are rejected and logged with the station and reason, making it easier to see where an issue began.</p>
+							</article>
+							<article>
+								<span class="icon solid fa-box"></span>
+								<h3>Pack for shipment</h3>
+								<p>Chairs that pass their final inspection are counted as finished and move on to packaging.</p>
+							</article>
+						</div>
+
+						<h3 class="major">Operator view and production data</h3>
+						<p>The operator HMI puts the line's live status in one place: how many chairs have been produced, how many were rejected, the current process step and the latest defects. The E10 version can also run an optional Docker stack that sends production and machine data - including hot-press temperature, vibration, energy use and state - to InfluxDB for a Grafana dashboard.</p>
+						<p>The simulation is written in Python. Its desktop interface uses Tkinter, with Docker, InfluxDB and Grafana available for the optional monitoring setup.</p>
+
+						<h3 class="major">Real-time Grafana dashboard</h3>
+						<p>These screenshots show the Grafana dashboard as the E10 production line was running. The charts display real-time production and sensor data, including good chairs produced, rejects, press temperature, machine vibration, energy use and the current line state. Select any panel to view it full size.</p>
+						<div class="class-grid dashboard-grid">
+							<article>
+								<a class="image fit" href="images/grafana/chairs-produced.png" target="_blank" rel="noopener"><img src="images/grafana/chairs-produced.png" alt="Grafana chart showing the number of good chairs produced over time" /></a>
+								<h3>Good chairs produced</h3>
+							</article>
+							<article>
+								<a class="image fit" href="images/grafana/rejected-parts.png" target="_blank" rel="noopener"><img src="images/grafana/rejected-parts.png" alt="Grafana chart showing rejected parts and chairs over time" /></a>
+								<h3>Rejected parts and chairs</h3>
+							</article>
+							<article>
+								<a class="image fit" href="images/grafana/press-temperature.png" target="_blank" rel="noopener"><img src="images/grafana/press-temperature.png" alt="Grafana chart showing chair seat and backrest press temperature against its setpoint" /></a>
+								<h3>Press temperature</h3>
+							</article>
+							<article>
+								<a class="image fit" href="images/grafana/machine-vibration.png" target="_blank" rel="noopener"><img src="images/grafana/machine-vibration.png" alt="Grafana chart showing machine vibration in millimetres per second" /></a>
+								<h3>Machine vibration</h3>
+							</article>
+							<article>
+								<a class="image fit" href="images/grafana/energy-use.png" target="_blank" rel="noopener"><img src="images/grafana/energy-use.png" alt="Grafana chart showing cumulative energy use over time" /></a>
+								<h3>Energy use</h3>
+							</article>
+							<article>
+								<a class="image fit" href="images/grafana/line-state.png" target="_blank" rel="noopener"><img src="images/grafana/line-state.png" alt="Grafana status panel showing that the production line is productive" /></a>
+								<h3>Current line state</h3>
+							</article>
+						</div>
+
+						<ul class="actions">
+							<li><a href="index.html#chair-line" class="button primary">Back to the home page</a></li>
+						</ul>
+					</div>
+				</div>
+			</section>
+
+			<section id="footer">
+				<div class="inner">
+					<ul class="contact">
+						<li class="icon brands fa-github"><a href="https://github.com/Mohammedzain28">github.com/Mohammedzain28</a></li>
+					</ul>
+					<ul class="copyright">
+						<li>&copy; Mohammedzain28. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+					</ul>
+				</div>
+			</section>
+		</div>
+
+		<script src="assets/js/jquery.min.js"></script>
+		<script src="assets/js/jquery.scrollex.min.js"></script>
+		<script src="assets/js/browser.min.js"></script>
+		<script src="assets/js/breakpoints.min.js"></script>
+		<script src="assets/js/util.js"></script>
+		<script src="assets/js/main.js"></script>
+	</body>
+</html>
