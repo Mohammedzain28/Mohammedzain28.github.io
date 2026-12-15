@@ -113,15 +113,16 @@
 		#page-wrapper {
 			@include vendor('filter', 'blur(1.5px)');
 		}
+	}
 
-		#menu {
-			@include vendor('pointer-events', 'auto');
+	body.is-menu-visible #menu,
+	#menu:target {
+		@include vendor('pointer-events', 'auto');
+		opacity: 1;
+		visibility: visible;
+
+		.inner {
+			@include vendor('transform', 'translateY(0)');
 			opacity: 1;
-			visibility: visible;
-
-			.inner {
-				@include vendor('transform', 'translateY(0)');
-				opacity: 1;
-			}
 		}
 	}

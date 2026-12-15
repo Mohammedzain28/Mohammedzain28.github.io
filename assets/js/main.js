@@ -103,6 +103,10 @@
 					// Hide.
 						$menu._hide();
 
+					// Clear the hash when the menu was opened without JavaScript.
+						if (window.location.hash == '#menu')
+							window.location.hash = '';
+
 				})
 				.on('click', function(event) {
 					event.stopPropagation();

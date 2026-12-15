@@ -3358,13 +3358,15 @@ input, select, textarea {
 		filter: blur(1.5px);
 	}
 
-	body.is-menu-visible #menu {
+	body.is-menu-visible #menu,
+	#menu:target {
 		pointer-events: auto;
 		opacity: 1;
 		visibility: visible;
 	}
 
-		body.is-menu-visible #menu .inner {
+		body.is-menu-visible #menu .inner,
+		#menu:target .inner {
 			-moz-transform: translateY(0);
 			-webkit-transform: translateY(0);
 			-ms-transform: translateY(0);
